@@ -1,4 +1,4 @@
-.PHONY: install test run docker demo-reset
+.PHONY: install test run docker
 
 install:
 	uv sync
@@ -11,6 +11,3 @@ run:
 
 docker:
 	docker compose up -d
-
-demo-reset:
-	uv run python scripts/demo_reset.py --minutes 3

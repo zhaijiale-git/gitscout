@@ -22,3 +22,7 @@ docs/CODE_REVIEW_*
 .ruff_cache/
 .DS_Store
 Thumbs.db
+
+# Local demo-recording artifacts (kept out of the public repo)
+docs/DEMO_SCRIPT.md
+scripts/demo_reset.py

@@ -182,7 +182,7 @@ uv run pytest -q
 
 ## 10. Demo
 
-The dashboard is available at `http://localhost:8765` when the app is running. A 3-minute walkthrough video and screenshots will be linked here after recording; the demo script is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+The dashboard is available at `http://localhost:8765` when the app is running. A 3-minute walkthrough video will be linked here after recording.
 
 ## License
 

@@ -2,7 +2,8 @@
 
 > A Feishu-resident GitHub radar agent: a personalized daily digest, multi-turn follow-ups, preference memory, and a feedback-driven interest profile.
 
-[中文](README.md) | English
+[![中文](https://img.shields.io/badge/lang-中文-red)](README.md)
+[![English](https://img.shields.io/badge/lang-English-blue)](README.en.md)
 
 ![Tests](https://img.shields.io/badge/tests-87%20passing-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.12-blue)

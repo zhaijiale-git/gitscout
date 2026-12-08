@@ -6,6 +6,7 @@
 
 ## 🎬 Demo & 作品集
 
+- GitHub：https://github.com/zhaijiale-git/gitscout
 - 3 分钟演示视频：`待补（录制后更新）`
 - 仪表板：`SIGNAL/NOISE`（`http://localhost:8765`）
 - 截图：`docs/screenshots/`（录制后补）
@@ -32,7 +33,7 @@
 ### 1. 克隆项目
 
 ```bash
-git clone <your-repo-url> && cd gitscout
+git clone https://github.com/zhaijiale-git/gitscout.git && cd gitscout
 ```
 
 ### 2. 填写配置

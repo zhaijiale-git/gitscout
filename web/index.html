@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL/NOISE · gitscout radar</title>
+<link rel="stylesheet" href="/css/dashboard.css?v=2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+</head>
+<body>
+<div id="app">
+
+<!-- ============================================================ -->
+<!--  SIDEBAR — 雷达控制台导航                                      -->
+<!-- ============================================================ -->
+<aside id="sidebar">
+  <div class="brand">
+    <div class="logo">📡</div>
+    <div class="name">SIGNAL/<span>NOISE</span></div>
+  </div>
+  <nav>
+    <a href="#overview" class="nav-item active" data-page="overview"><span class="icon">◉</span>系统总览</a>
+    <a href="#events" class="nav-item" data-page="events"><span class="icon">⧉</span>事件日志</a>
+    <a href="#recommendations" class="nav-item" data-page="recommendations"><span class="icon">☆</span>推荐历史</a>
+    <a href="#preferences" class="nav-item" data-page="preferences"><span class="icon">⟐</span>偏好记忆</a>
+    <a href="#profile" class="nav-item" data-page="profile"><span class="icon">◈</span>兴趣画像</a>
+    <a href="#scheduler" class="nav-item" data-page="scheduler"><span class="icon">⏱</span>调度器</a>
+  </nav>
+  <div class="status-bar">
+    <div class="status-dot" id="status-dot"></div>
+    <span id="status-text">启动中</span>
+  </div>
+</aside>
+
+<!-- ============================================================ -->
+<!--  MAIN CONTENT — 页面在此渲染                                   -->
+<!-- ============================================================ -->
+<main id="main-content">
+  <div id="loading" class="flex items-center justify-center" style="height:80vh;flex-direction:column;gap:1rem;">
+    <div class="text-dim text-sm" style="font-family:monospace;letter-spacing:0.08em;">
+      加载中<span class="animate-pulse" style="display:inline-block;margin-left:0.3rem;">...</span>
+    </div>
+    <div id="loading-debug" style="font-family:monospace;font-size:0.7rem;color:#455a64;"></div>
+  </div>
+</main>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script>
+// 必须在页面 JS 之前定义 register 和 api
+const api = new GitscoutAPI();
+const pages = {};
+function register(name, fn) { pages[name] = fn; var dbg=document.getElementById('loading-debug'); if(dbg) dbg.textContent='reg:'+name; }
+</script>
+<script src="/js/pages/overview.js"></script>
+<script src="/js/pages/events.js"></script>
+<script src="/js/pages/recommendations.js"></script>
+<script src="/js/pages/preferences.js"></script>
+<script src="/js/pages/profile.js"></script>
+<script src="/js/pages/scheduler.js"></script>
+<script>
+// ============================================================
+//  Router + Init
+// ============================================================
+const dbg = document.getElementById('loading-debug');
+function _dbg(msg) { if (dbg) dbg.textContent = msg; }
+_dbg('router init...');
+
+document.addEventListener('DOMContentLoaded', () => {
+  const navItems = document.querySelectorAll('.nav-item');
+
+  function route() {
+    const hash = window.location.hash.slice(1) || 'overview';
+    navItems.forEach(a => a.classList.toggle('active', a.dataset.page === hash));
+    const fn = pages[hash] || pages.overview;
+    const el = document.getElementById('main-content');
+    fn(api, el);
+  }
+
+  navItems.forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); window.location.hash = a.dataset.page; });
+  });
+  window.addEventListener('hashchange', route);
+  _dbg('routing...');
+  try {
+    route();
+    _dbg('route OK, checking API...');
+  } catch(e) {
+    _dbg('ROUTE ERROR: ' + e.message);
+  }
+
+  // ---- Health check polling ----
+  async function pulse() {
+    const dot = document.getElementById('status-dot');
+    const txt = document.getElementById('status-text');
+    try {
+      const r = await api.health();
+      dot.className = r.status === 'ok' && r.feishu_connected
+        ? 'status-dot online'
+        : 'status-dot running';
+      txt.textContent = r.feishu_connected ? '在线' : '待命';
+    } catch {
+      dot.className = 'status-dot offline';
+      txt.textContent = '离线';
+    }
+  }
+  pulse();
+  setInterval(pulse, 15000);
+});
+</script>
+</body>
+</html>

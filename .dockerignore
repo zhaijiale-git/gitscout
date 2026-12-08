@@ -1,0 +1,37 @@
+# ============================================================
+# .dockerignore - 不要把这些文件打进镜像
+# ============================================================
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.gitignore
+.idea/
+.vscode/
+
+# 不要带敏感数据进镜像（.env 由 docker-compose 通过 env_file 注入）
+.env
+
+# 不要带本地数据
+data/
+*.db
+*.sqlite
+
+# 文档与计划文件
+plan.md/
+spec.md/
+plan_extracted/
+spec_extracted/
+
+# 测试相关
+tests/
+docs/
+
+# 前端开发依赖（使用 CDN，无需构建）
+web/node_modules/
+
+# 临时文件
+*.log
+*.tmp

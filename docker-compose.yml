@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  gitscout:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gitscout:latest
+    container_name: gitscout
+    restart: unless-stopped
+    ports:
+      # 管理仪表板端口
+      - "${DASHBOARD_PORT:-8765}:8765"
+    env_file:
+      - .env
+    volumes:
+      # 数据持久化：SQLite + profile.md + checkpoints.db + 日志
+      - ./data:/app/data
+      # （可选）skills 目录映射
+      - ./skills:/app/skills:ro
+    environment:
+      - TZ=Asia/Shanghai
+      - PYTHONUNBUFFERED=1
+      - DASHBOARD_PORT=8765
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8765/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

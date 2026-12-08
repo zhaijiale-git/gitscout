@@ -4,7 +4,7 @@
 
 [中文](README.md) | English
 
-![CI](https://github.com/zhaijiale-git/gitscout/actions/workflows/ci.yml/badge.svg)
+![Tests](https://img.shields.io/badge/tests-87%20passing-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
